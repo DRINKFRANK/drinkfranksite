@@ -313,6 +313,7 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 .events p.t{margin:0;font-weight:500;font-size:clamp(17px,1.4vw,19px);line-height:1.6}
 .events .perk{display:inline-block;margin:22px 0 0;padding:9px 16px;border:1.5px solid #fff;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .events .perk+.btn{display:table}
+.events .mail{margin:14px 0 0;font-weight:500;font-size:15px}.events .mail a{color:#fff}
 .events .btn{margin-top:18px;background:var(--ink);color:#fff}.events .btn:hover{background:#fff;color:var(--ink)}
 @media(max-width:860px){.events .in{grid-template-columns:1fr}}
 </style>
@@ -358,12 +359,13 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
     <div><p class="eyebrow">Events &amp; bulk orders</p><h2 class="big">FRANK. <span>at your event.</span></h2></div>
     <div><p class="t">Planning a party, a wedding or a brand night and want FRANK. there? Get in touch and we’ll talk you through bulk orders and what we can do for your event.</p>
     <p class="perk">Exclusive event discounts</p>
-    <a class="btn" href="#" data-contact>Contact us to book</a></div>
+    <a class="btn" href="mailto:team@drinkfrank.co.uk?subject=FRANK.%20at%20my%20event">Contact us to book</a>
+    <p class="mail">or email <a href="mailto:team@drinkfrank.co.uk">team@drinkfrank.co.uk</a></p></div>
   </div>
 </section>
-<p class="toast" id="toast" role="status" hidden>This button goes live once checkout and the bookings email are set up</p>
+<p class="toast" id="toast" role="status" hidden>Checkout opens here once payments are set up</p>
 <script>
-document.querySelectorAll('[data-buy],[data-contact]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('toast');t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},2600);});});
+document.querySelectorAll('[data-buy]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('toast');t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},2600);});});
 </script>
 <footer><span>© FRANK. · For adults aged 18+ · Please drink responsibly.</span><span>drinkfrank.co.uk</span></footer>
 <style>
