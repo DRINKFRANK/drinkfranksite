@@ -304,6 +304,15 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 .toast[hidden]{display:none}
 @media(max-width:960px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.prods{grid-template-columns:1fr}nav .links{gap:16px}nav .links a.ul{font-size:11px;letter-spacing:.1em}nav>a img{height:26px}}
+.prod .packs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.prod .packs button{font:700 13px Archivo,Arial,sans-serif;letter-spacing:.06em;padding:11px 0;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.prod .packs button[aria-checked=true]{background:var(--ink);color:#fff}
+.prod .packs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.prod .save{margin:10px 0 0;min-height:1.3em;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.prod .buy{padding-top:14px}
+.deals{margin-top:clamp(22px,2.6vw,34px);display:flex;flex-wrap:wrap;gap:10px}
+.deals span{padding:9px 16px;border:1.5px solid var(--ink);border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.deals span.r{background:var(--red);border-color:var(--red);color:#fff}
 .evlink{display:inline-block;margin-top:18px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-decoration:underline;text-underline-offset:4px}
 .events{background:var(--red);color:#fff;padding:clamp(56px,6vw,96px) var(--pad)}
 .events .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
@@ -325,6 +334,7 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 <main class="shop">
   <h1 class="big">The <span>shop.</span></h1>
   <p class="intro">Bar-strength cocktails in a can, delivered across the UK.</p>
+  <div class="deals"><span>1 can £3.99</span><span>3 for £10.99</span><span>6 for £19.99</span><span class="r">12 for £35.99</span><span>Mix any flavours</span></div>
   <a class="evlink" href="#events">Booking for an event? Talk to us →</a>
   <div class="prods">
   <article class="prod"><svg class="pen" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true"><path d="M34,6 C140,1 290,9 393,5 C397,180 391,400 395,594 C270,592 120,597 6,593 C3,400 9,200 4,8 C70,7 140,11 222,7"/><path class="b" d="M18,12 C130,7 270,13 386,10 C390,200 386,410 389,588 C260,587 130,590 12,587 C9,390 13,190 10,15"/></svg>
@@ -333,7 +343,9 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
     <h2>Pomegranate, hibiscus &amp; lime</h2>
     <p class="desc">Our take on a Cosmo. Tart pomegranate, floral hibiscus and a squeeze of lime.</p>
     <p class="spec">8% ABV · 250ml · No added sugar</p>
-    <div class="buy"><span class="price">£—</span><a class="btn red" href="#" data-buy="pom">Buy now</a></div>
+    <div class="packs" role="radiogroup" aria-label="Pack size"><button type="button" role="radio" aria-checked="false" data-n="1" data-p="3.99">1</button><button type="button" role="radio" aria-checked="false" data-n="3" data-p="10.99">3</button><button type="button" role="radio" aria-checked="true" data-n="6" data-p="19.99">6</button><button type="button" role="radio" aria-checked="false" data-n="12" data-p="35.99">12</button></div>
+    <p class="save"></p>
+    <div class="buy"><span class="price">£19.99</span><a class="btn red" href="#" data-buy="pom">Buy now</a></div>
   </article>
   <article class="prod"><svg class="pen" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true"><path d="M34,6 C140,1 290,9 393,5 C397,180 391,400 395,594 C270,592 120,597 6,593 C3,400 9,200 4,8 C70,7 140,11 222,7"/><path class="b" d="M18,12 C130,7 270,13 386,10 C390,200 386,410 389,588 C260,587 130,590 12,587 C9,390 13,190 10,15"/></svg>
     <div class="ph"><img src="can-lychee.png" alt="FRANK. coconut, lychee, lime and ginger vodka cocktail can" width="275" height="752"></div>
@@ -341,7 +353,9 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
     <h2>Coconut, lychee, lime &amp; ginger</h2>
     <p class="desc">Our take on a Collins. Soft coconut and lychee, lifted with lime and a little ginger.</p>
     <p class="spec">8% ABV · 250ml · No added sugar</p>
-    <div class="buy"><span class="price">£—</span><a class="btn red" href="#" data-buy="lyc">Buy now</a></div>
+    <div class="packs" role="radiogroup" aria-label="Pack size"><button type="button" role="radio" aria-checked="false" data-n="1" data-p="3.99">1</button><button type="button" role="radio" aria-checked="false" data-n="3" data-p="10.99">3</button><button type="button" role="radio" aria-checked="true" data-n="6" data-p="19.99">6</button><button type="button" role="radio" aria-checked="false" data-n="12" data-p="35.99">12</button></div>
+    <p class="save"></p>
+    <div class="buy"><span class="price">£19.99</span><a class="btn red" href="#" data-buy="lyc">Buy now</a></div>
   </article>
   <article class="prod"><svg class="pen" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true"><path d="M34,6 C140,1 290,9 393,5 C397,180 391,400 395,594 C270,592 120,597 6,593 C3,400 9,200 4,8 C70,7 140,11 222,7"/><path class="b" d="M18,12 C130,7 270,13 386,10 C390,200 386,410 389,588 C260,587 130,590 12,587 C9,390 13,190 10,15"/></svg>
     <div class="ph"><img src="can-tequila.png" alt="FRANK. lime, cucumber and mint tequila cocktail can" width="275" height="752"></div>
@@ -349,7 +363,9 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
     <h2>Lime, cucumber &amp; mint</h2>
     <p class="desc">Our take on a Margarita. Sharp lime, cool cucumber and fresh mint.</p>
     <p class="spec">8% ABV · 250ml · No added sugar</p>
-    <div class="buy"><span class="price">£—</span><a class="btn red" href="#" data-buy="mar">Buy now</a></div>
+    <div class="packs" role="radiogroup" aria-label="Pack size"><button type="button" role="radio" aria-checked="false" data-n="1" data-p="3.99">1</button><button type="button" role="radio" aria-checked="false" data-n="3" data-p="10.99">3</button><button type="button" role="radio" aria-checked="true" data-n="6" data-p="19.99">6</button><button type="button" role="radio" aria-checked="false" data-n="12" data-p="35.99">12</button></div>
+    <p class="save"></p>
+    <div class="buy"><span class="price">£19.99</span><a class="btn red" href="#" data-buy="mar">Buy now</a></div>
   </article>
   </div>
   <p class="small18">You must be 18 or over to buy FRANK. · ID may be checked on delivery · Please drink responsibly</p>
@@ -364,6 +380,12 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
   </div>
 </section>
 <p class="toast" id="toast" role="status" hidden>Checkout opens here once payments are set up</p>
+<script>
+document.querySelectorAll('.prod').forEach(function(c){var bs=c.querySelectorAll('.packs button'),pr=c.querySelector('.price'),sv=c.querySelector('.save');
+function set(b){bs.forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});var n=+b.dataset.n,p=+b.dataset.p,full=n*3.99;
+pr.textContent='£'+p.toFixed(2);sv.textContent=n>1?(n+' cans · save £'+(full-p).toFixed(2)):'Single can';}
+bs.forEach(function(b){b.addEventListener('click',function(){set(b)})});set(c.querySelector('.packs [aria-checked=true]'));});
+</script>
 <script>
 document.querySelectorAll('[data-buy]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('toast');t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},2600);});});
 </script>
