@@ -304,6 +304,15 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 .toast[hidden]{display:none}
 @media(max-width:960px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.prods{grid-template-columns:1fr}nav .links{gap:16px}nav .links a.ul{font-size:11px;letter-spacing:.1em}nav>a img{height:26px}}
+.evlink{display:inline-block;margin-top:18px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.events{background:var(--red);color:#fff;padding:clamp(56px,6vw,96px) var(--pad)}
+.events .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.events .eyebrow{color:var(--bg)}
+.events h2{margin-top:14px;font-size:clamp(40px,5.4vw,86px)}
+.events h2 span{color:var(--ink)}
+.events p.t{margin:0;font-weight:500;font-size:clamp(17px,1.4vw,19px);line-height:1.6}
+.events .btn{margin-top:26px;background:var(--ink);color:#fff}.events .btn:hover{background:#fff;color:var(--ink)}
+@media(max-width:860px){.events .in{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -313,6 +322,7 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 <main class="shop">
   <h1 class="big">The <span>shop.</span></h1>
   <p class="intro">Bar-strength cocktails in a can, delivered across the UK.</p>
+  <a class="evlink" href="#events">Booking for an event? Talk to us →</a>
   <div class="prods">
   <article class="prod"><svg class="pen" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true"><path d="M34,6 C140,1 290,9 393,5 C397,180 391,400 395,594 C270,592 120,597 6,593 C3,400 9,200 4,8 C70,7 140,11 222,7"/><path class="b" d="M18,12 C130,7 270,13 386,10 C390,200 386,410 389,588 C260,587 130,590 12,587 C9,390 13,190 10,15"/></svg>
     <div class="ph"><img src="cans-black.jpg" alt="FRANK. pomegranate, hibiscus and lime vodka cocktail cans on black" width="960" height="1280"></div>
@@ -341,9 +351,16 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
   </div>
   <p class="small18">You must be 18 or over to buy FRANK. · ID may be checked on delivery · Please drink responsibly</p>
 </main>
-<p class="toast" id="toast" role="status" hidden>Checkout opens here once payments are set up</p>
+<section class="events" id="events">
+  <div class="in">
+    <div><p class="eyebrow">Events &amp; bulk orders</p><h2 class="big">FRANK. at <span>your event.</span></h2></div>
+    <div><p class="t">Planning a party, a wedding or a brand night and want FRANK. there? Get in touch and we’ll talk you through bulk orders and what we can do for your event.</p>
+    <a class="btn" href="#" data-contact>Contact us to book</a></div>
+  </div>
+</section>
+<p class="toast" id="toast" role="status" hidden>This button goes live once checkout and the bookings email are set up</p>
 <script>
-document.querySelectorAll('[data-buy]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('toast');t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},2600);});});
+document.querySelectorAll('[data-buy],[data-contact]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('toast');t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},2600);});});
 </script>
 <footer><span>© FRANK. · For adults aged 18+ · Please drink responsibly.</span><span>drinkfrank.co.uk</span></footer>
 <style>

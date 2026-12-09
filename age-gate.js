@@ -29,7 +29,7 @@ html.ag-lock,html.ag-lock body{overflow:hidden}\
   el.innerHTML='<div class="ag-card">'+pen+
     '<img class="ag-logo" src="logo.png" alt="FRANK.">'+
     '<div class="ag-ask"><h2 id="ag-q">Are you 18<br><span>or over?</span></h2>'+
-    '<p>FRANK. is a bar-strength cocktail, so this site is just for grown-ups.</p>'+
+    
     '<div class="ag-btns"><button type="button" class="yes">Yes, I’m 18+</button><button type="button" class="no">No</button></div></div>'+
     '<div class="ag-sorry" hidden><h2>Sorry,<br><span>not yet.</span></h2>'+
     '<p>You need to be 18 or over to visit FRANK.</p></div>'+
