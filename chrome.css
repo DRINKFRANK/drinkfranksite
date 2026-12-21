@@ -1,0 +1,43 @@
+/* Shared top bar, menu and footer: the same on every page */
+:root{--bg:#f3eedf}
+body{background:#f3eedf}
+.sbar{background:#b10116;color:#f3eedf;overflow:hidden;white-space:nowrap;position:relative;z-index:30;font-family:Archivo,Arial,sans-serif}
+.sbar a{display:block;text-decoration:none;color:inherit;padding:9px 0}
+.sbar .strack{display:inline-flex;animation:stick 40s linear infinite}
+.sbar span{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:0 36px}
+@keyframes stick{to{transform:translateX(-50%)}}
+.snav{position:sticky;top:0;z-index:29;background:#f3eedf;border-bottom:1.5px solid rgba(17,17,17,.12);display:flex;align-items:center;gap:clamp(18px,3vw,44px);padding:18px clamp(18px,2.8vw,40px);font-family:Archivo,Arial,sans-serif}
+.snav .slogo img{display:block;height:28px;width:auto}
+.snav .slinks{display:flex;gap:clamp(18px,2.6vw,38px);margin-left:auto}
+.snav .slinks a{color:#111;text-decoration:none;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.03em;transition:color .15s}
+.snav .slinks a:hover,.snav .slinks a[aria-current]{color:#b10116}
+.sback{display:inline-block;margin:18px clamp(18px,2.8vw,40px) 0;font:700 12px Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#111;text-decoration:none;opacity:.7}
+.sback:hover{opacity:1;color:#b10116}
+.sfoot{background:#b10116;color:#f3eedf;padding:clamp(50px,6vw,80px) clamp(18px,2.8vw,40px) 28px;font-family:Archivo,Arial,sans-serif}
+.sfoot a{color:inherit}
+.sf-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+.sf-logo{display:block;width:min(400px,80%);height:auto}
+.sf-cols{display:flex;gap:clamp(40px,8vw,120px);margin-top:clamp(40px,5vw,70px)}
+.sf-cols h3{margin:0 0 12px;font-weight:500;font-size:14px;opacity:.8}
+.sf-cols a{display:block;text-decoration:none;font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.01em;line-height:1.9}
+.sf-cols a:hover{text-decoration:underline;text-underline-offset:4px}
+.sf-sign h2{margin:0;font-weight:900;font-size:clamp(24px,2.2vw,30px);letter-spacing:-.02em;color:#f3eedf;text-transform:none}
+.sf-sign .sf-sub{margin:8px 0 0;font-size:15px;font-weight:500}
+.sf-sign form{margin-top:22px}
+.sf-sign label{display:block;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.sf-sign input[type=email]{display:block;width:100%;margin-top:4px;padding:8px 0 10px;border:0;border-bottom:2px solid #f3eedf;background:transparent;color:#f3eedf;font:500 17px Archivo,Arial,sans-serif;outline:none;border-radius:0}
+.sf-sign input[type=email]::placeholder{color:rgba(243,238,223,.6)}
+.sf-sign button{margin-top:22px;font:700 12px Archivo,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 28px;border:0;border-radius:999px;background:#f3eedf;color:#111;cursor:pointer}
+.sf-sign button:hover{background:#111;color:#f3eedf}
+.sf-sign .msg{margin:14px 0 0;font-weight:700;color:#f3eedf}.sf-sign .msg:empty{display:none}
+.sf-resp{margin:34px 0 0;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
+.sf-copy{margin:clamp(40px,5vw,60px) 0 0;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+@media (max-width:860px){.sf-top{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .snav{flex-direction:column;gap:12px;padding:14px 16px 12px}
+  .snav .slogo img{height:24px}
+  .snav .slinks{margin:0;width:100%;justify-content:space-between;gap:0}
+  .snav .slinks a{font-size:13px}
+  .sf-cols{gap:50px}
+}
+@media (prefers-reduced-motion:reduce){.sbar .strack{animation:none}}

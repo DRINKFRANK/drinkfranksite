@@ -282,11 +282,13 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 .pen-arrow.a2 path{stroke-width:1.9}
 .photo-m{display:none}@media(max-width:860px){.hero .photo{position:relative;height:auto;aspect-ratio:auto;min-height:0;width:100%;background:#000;-webkit-mask-image:none;mask-image:none}.photo-m{display:block;width:100%;height:auto}.hero .photo::after{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(180deg,#000,rgba(0,0,0,0));pointer-events:none}nav .links a.ul{display:inline-flex}nav .links a.join{display:none}nav .links{gap:22px}}@media(max-width:380px){nav .links{gap:16px;font-size:11px;letter-spacing:.12em}nav>a img{height:28px}}
 </style>
+<link rel="stylesheet" href="chrome.css">
 </head>
 <body>
 <script src="age-gate.js"></script>
-<div class="bar"><a href="index.html#signup">Sign up now for discounted FrankFest tickets →</a></div>
-<nav><a href="index.html"><img src="logo.png" alt="FRANK."></a><div class="links"><a class="ul" href="shop.html">Shop</a><a class="ul on" aria-current="page" href="frankfest.html">FrankFest</a><a class="ul" href="story.html">Our story</a><a class="join" href="index.html#signup">Join the list</a></div></nav>
+<div class="sbar"><a href="#signup" aria-label="Sign up for discounted FrankFest tickets"><div class="strack" aria-hidden="true"><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span></div></a></div>
+<header class="snav"><a class="slogo" href="index.html"><img src="logo.png" alt="FRANK. home" width="600" height="139"></a><div class="slinks" role="navigation" aria-label="Main"><a href="shop.html">Shop</a><a href="events.html">Events</a><a href="frankfest.html" aria-current="page">FrankFest</a><a href="story.html">Our story</a></div></header>
+<a class="sback" href="index.html" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← Back</a>
 <main class="page ffpage">
   <h1 class="big"><span class="fk">FrankFest<i></i></span></h1>
   <p class="ffdate">Summer 2027</p>
@@ -304,20 +306,31 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
   <div class="copy"><p>FrankFest is everything <span class="fk">FRANK<i></i></span> stands for, bringing people together and making the most of every moment, and we’d love for you to be there to share it with us.</p></div>
 </section>
 <div class="frank" hidden></div>
-<section class="end" id="signup">
-  <p class="big">For everyone tired of choosing between <span>an honest drink and a good time.</span></p>
-  <div class="sipbox">
-    <h2>Get the first sip.</h2>
-    <form name="waitlist" method="POST">
-      <p hidden><label>Leave this empty <input name="bot-field"></label></p>
-      <span class="field"><svg class="pen epen" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M38.3,0.0 C157.6,3.8 276.8,8.7 384.5,0.2 Q393.3,3.0 392.2,18.0 C391.3,35.7 395.0,64.1 390.3,83.2 Q391.8,98.8 380.4,92.2 C260.8,98.1 144.1,94.7 10.3,92.0 Q4.6,99.1 -2.6,86.8 C2.9,61.4 1.1,37.7 3.7,10.7 Q2.9,1.0 7.5,2.0 C19.5,2.6 33.5,2.4 45.5,3.2"/></svg><input type="email" name="email" placeholder="Your email" required aria-label="Your email"><svg class="doodle-line" aria-hidden="true"></svg></span>
-      <button type="submit">Count me in</button>
-      <p class="msg" role="status"></p>
-    </form>
-  </div>
-</section>
-<footer><span>© FRANK. · For adults aged 18+ · Please drink responsibly.</span><span>drinkfrank.co.uk</span></footer>
 
+<div class="sfoot" id="signup" role="contentinfo">
+  <div class="sf-top">
+    <div>
+      <img class="sf-logo" src="logo-cream.png" alt="FRANK." width="600" height="139">
+      <div class="sf-cols">
+        <div><h3>Explore</h3><a href="shop.html">Shop</a><a href="events.html">Events</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div>
+        <div><h3>Say hello</h3><a href="https://substack.com/@drinkfrank">Substack</a><a href="mailto:team@drinkfrank.co.uk">Email us</a></div>
+      </div>
+    </div>
+    <div class="sf-sign">
+      <h2>Get the first sip.</h2>
+      <p class="sf-sub">Join the list for discounted FrankFest tickets.</p>
+      <form name="waitlist" method="POST">
+        <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+        <label for="sfem">Email *</label>
+        <input id="sfem" type="email" name="email" placeholder="you@example.com" required>
+        <button type="submit">Count me in</button>
+        <p class="msg" role="status"></p>
+      </form>
+      <p class="sf-resp">18+ Please drink responsibly.</p>
+    </div>
+  </div>
+  <p class="sf-copy">© 2026 FRANK. All rights reserved.</p>
+</div>
 <script>
 (function(){
 var root=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;

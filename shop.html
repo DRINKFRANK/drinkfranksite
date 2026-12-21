@@ -326,16 +326,18 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 .events .btn{margin-top:18px;background:var(--ink);color:#fff}.events .btn:hover{background:#fff;color:var(--ink)}
 @media(max-width:860px){.events .in{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="chrome.css">
 </head>
 <body>
 <script src="age-gate.js"></script>
-<div class="bar"><a href="index.html#signup">Sign up now for discounted FrankFest tickets →</a></div>
-<nav><a href="index.html"><img src="logo.png" alt="FRANK."></a><div class="links"><a class="ul on" aria-current="page" href="shop.html">Shop</a><a class="ul" href="frankfest.html">FrankFest</a><a class="ul" href="story.html">Our story</a><a class="join" href="index.html#signup">Join the list</a></div></nav>
+<div class="sbar"><a href="#signup" aria-label="Sign up for discounted FrankFest tickets"><div class="strack" aria-hidden="true"><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span></div></a></div>
+<header class="snav"><a class="slogo" href="index.html"><img src="logo.png" alt="FRANK. home" width="600" height="139"></a><div class="slinks" role="navigation" aria-label="Main"><a href="shop.html" aria-current="page">Shop</a><a href="events.html">Events</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div></header>
+<a class="sback" href="index.html" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← Back</a>
 <main class="shop">
   <h1 class="big">The <span>shop.</span></h1>
   <p class="intro">Bar-strength cocktails in a can, delivered across the UK.</p>
   <div class="deals"><span>1 can £3.99</span><span>3 for £10.99</span><span>6 for £19.99</span><span class="r">12 for £35.99</span><span>Mix any flavours</span></div>
-  <a class="evlink" href="#events">Booking for an event? Talk to us →</a>
+  <a class="evlink" href="events.html">Booking for an event? See FRANK. at events →</a>
   <div class="prods">
   <article class="prod"><svg class="pen" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true"><path d="M34,6 C140,1 290,9 393,5 C397,180 391,400 395,594 C270,592 120,597 6,593 C3,400 9,200 4,8 C70,7 140,11 222,7"/><path class="b" d="M18,12 C130,7 270,13 386,10 C390,200 386,410 389,588 C260,587 130,590 12,587 C9,390 13,190 10,15"/></svg>
     <div class="ph"><div class="soon">Photo<br>coming soon</div></div>
@@ -370,16 +372,31 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
   </div>
   <p class="small18">You must be 18 or over to buy FRANK. · ID may be checked on delivery · Please drink responsibly</p>
 </main>
-<section class="events" id="events">
-  <div class="in">
-    <div><p class="eyebrow">Events &amp; bulk orders · Free bartending</p><h2 class="big">FRANK. <span>at your event.</span></h2></div>
-    <div><p class="t">Planning a party, a wedding or a brand night? Order FRANK. for your event and we’ll send our bartenders along for free. Get in touch and we’ll talk you through it.</p>
-    <div class="perks"><p class="perk">Free bartending</p><p class="perk">Exclusive event discounts</p></div>
-    <a class="btn" href="mailto:team@drinkfrank.co.uk?subject=FRANK.%20at%20my%20event">Contact us to book</a>
-    <p class="mail">or email <a href="mailto:team@drinkfrank.co.uk">team@drinkfrank.co.uk</a></p></div>
-  </div>
-</section>
 <p class="toast" id="toast" role="status" hidden>Checkout opens here once payments are set up</p>
+<div class="sfoot" id="signup" role="contentinfo">
+  <div class="sf-top">
+    <div>
+      <img class="sf-logo" src="logo-cream.png" alt="FRANK." width="600" height="139">
+      <div class="sf-cols">
+        <div><h3>Explore</h3><a href="shop.html">Shop</a><a href="events.html">Events</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div>
+        <div><h3>Say hello</h3><a href="https://substack.com/@drinkfrank">Substack</a><a href="mailto:team@drinkfrank.co.uk">Email us</a></div>
+      </div>
+    </div>
+    <div class="sf-sign">
+      <h2>Get the first sip.</h2>
+      <p class="sf-sub">Join the list for discounted FrankFest tickets.</p>
+      <form name="waitlist" method="POST">
+        <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+        <label for="sfem">Email *</label>
+        <input id="sfem" type="email" name="email" placeholder="you@example.com" required>
+        <button type="submit">Count me in</button>
+        <p class="msg" role="status"></p>
+      </form>
+      <p class="sf-resp">18+ Please drink responsibly.</p>
+    </div>
+  </div>
+  <p class="sf-copy">© 2026 FRANK. All rights reserved.</p>
+</div>
 <script>
 document.querySelectorAll('.prod').forEach(function(c){var bs=c.querySelectorAll('.packs button'),pr=c.querySelector('.price'),sv=c.querySelector('.save');
 function set(b){bs.forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});var n=+b.dataset.n,p=+b.dataset.p,full=n*3.99;
@@ -389,7 +406,21 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b)})});set(c.qu
 <script>
 document.querySelectorAll('[data-buy]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('toast');t.hidden=false;clearTimeout(t._h);t._h=setTimeout(function(){t.hidden=true},2600);});});
 </script>
-<footer><span>© FRANK. · For adults aged 18+ · Please drink responsibly.</span><span>drinkfrank.co.uk</span></footer>
+<script>
+(function(){
+/* Sign-ups go to the FRANK. waitlist Google Sheet */
+var SHEET_URL='https://script.google.com/macros/s/AKfycbwCK6EPYF2QtTQQ2xajNp3fJkmfOmAqqle2hTQ_D4uOKV5w3y5AJ4onCtrIZUjclpCM/exec';
+var f=document.querySelector('form[name=waitlist]'),msg=f.querySelector('.msg');
+f.addEventListener('submit',function(e){e.preventDefault();
+  var done=function(){msg.textContent='You’re on the list. Cheers!';f.reset();},fail=function(){msg.textContent='That didn’t go through. Please try again.';};
+  if(window.FRANK_PREVIEW){done();return;}
+  var body=new URLSearchParams(new FormData(f)).toString();
+  var blind=function(){return fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).then(done,fail);};
+  fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+    .then(function(r){return r.text();})
+    .then(function(t){t=String(t).trim();if(t==='ok'||t==='already'||t==='ignored')done();else fail();},blind);});
+})();
+</script>
 <style>
 .pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}.pop[hidden]{display:none}
 .popbg{position:absolute;inset:0;background:rgba(17,17,17,.62)}
