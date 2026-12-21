@@ -90,20 +90,23 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
 .resp{margin:34px 0 0;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.03em}
 .copy{margin-top:clamp(40px,5vw,60px);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
 
-body{background:var(--red);color:var(--cream)}
-.bar{background:var(--ink)}
+body{background:var(--bg);color:var(--ink)}
+nav{border-bottom:1.5px solid rgba(17,17,17,.12)}
+nav .links a{color:var(--ink)}
+nav .join{color:var(--ink);border-color:var(--ink)}
+nav .join:hover{background:var(--ink);color:var(--cream)}
 nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 /* Chapters: words stay put on the left, photos scroll past */
-.tale{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:clamp(20px,3vw,50px);padding:0 var(--pad);position:relative}
-.words{position:sticky;top:0;height:100vh;display:flex;align-items:center}
-.words .box{position:relative;width:100%;height:340px}
+.tale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,50px);padding:0 var(--pad);position:relative}
+.words{position:sticky;top:0;height:100vh;display:flex;align-items:flex-start;justify-content:flex-end;padding-top:20vh}
+.words .box{position:relative;width:min(100%,460px);height:380px}
 .ch{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
 .ch.on{opacity:1;transform:none;pointer-events:auto}
-.ch .num{margin:0 0 12px;font-weight:700;font-size:12px;letter-spacing:.16em}
-.ch h2{margin:0;font-weight:900;font-size:clamp(30px,3vw,42px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
-.ch p:not(.num){margin:16px 0 0;font-size:16px;line-height:1.55;max-width:320px}
-.pics{padding:22vh 0 30vh;display:flex;flex-direction:column;align-items:center;margin-left:calc(-1 * clamp(20px,6vw,120px))}
-.card{margin:0 0 -26px;width:clamp(250px,25vw,370px);aspect-ratio:6/7;border-radius:20px;border:4px solid var(--cream);background:var(--ph);overflow:hidden;position:relative;transform:translateX(var(--x)) rotate(var(--r));transition:transform .35s ease}
+.ch .num{margin:0 0 14px;font-weight:900;font-size:14px;letter-spacing:.12em;color:var(--red)}
+.ch h2{margin:0;font-weight:900;font-size:clamp(34px,3.8vw,56px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+.ch p:not(.num){margin:18px 0 0;font-size:17px;line-height:1.55;max-width:400px;color:#2b2724}
+.pics{padding:18vh 0 30vh;display:flex;flex-direction:column;align-items:center}
+.card{margin:0 0 -26px;width:clamp(250px,25vw,370px);aspect-ratio:6/7;border-radius:20px;border:6px solid #fff;background:var(--ph);box-shadow:0 14px 30px -12px rgba(17,17,17,.35);overflow:hidden;position:relative;transform:translateX(var(--x)) rotate(var(--r));transition:transform .35s ease}
 .card:hover{transform:translateX(var(--x)) rotate(0deg) scale(1.03);z-index:2}
 .card img{width:100%;height:100%;object-fit:cover}
 .card .lbl{position:absolute;inset:18px 18px auto 18px;font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,223,.55);line-height:1.6}
@@ -120,9 +123,11 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
   nav .join{display:none}
   .card:hover{transform:translateX(calc(var(--x)*.6)) rotate(var(--r))}
   .tale{display:block;padding:0}
-  .words{position:sticky;top:0;z-index:5;height:auto;display:block;background:var(--red);padding:22px var(--pad) 18px}
+  .words{position:sticky;top:0;z-index:5;height:auto;display:block;background:var(--bg);padding:22px var(--pad) 18px}
   .words .box{height:178px}
   .ch h2{font-size:27px}
+  .ch .num{margin-bottom:8px;font-size:12px}
+  .words .box{width:100%}
   .ch p:not(.num){font-size:15px;margin-top:10px}
   .pics{padding:16px 0 46vh;margin:0}
   .card{position:sticky;top:240px;width:min(76vw,320px);margin:0 0 34vh;transform:translateX(calc(var(--x)*.6)) rotate(var(--r))}
@@ -145,15 +150,15 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
 <span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span>
 <span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span>
 </div></a></div>
-<nav><a class="logo" href="index.html"><img src="logo-cream.png" alt="FRANK." width="600" height="139"></a><div class="links"><a href="shop.html">Shop</a><a href="frankfest.html">FrankFest</a><a href="story.html" aria-current="page">Our story</a></div><a class="join" href="#signup">Join the list</a></nav>
+<nav><a class="logo" href="index.html"><img src="logo.png" alt="FRANK." width="600" height="139"></a><div class="links"><a href="shop.html">Shop</a><a href="frankfest.html">FrankFest</a><a href="story.html" aria-current="page">Our story</a></div><a class="join" href="#signup">Join the list</a></nav>
 <main>
 <h1 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Our story</h1>
 <section class="tale" aria-label="Our story">
   <div class="words"><div class="box" aria-live="polite">
-    <div class="ch on" data-i="0"><p class="num">01</p><h2>It started at pres.</h2><p>Three best friends who met in our first week at Durham Uni. Like most students, we were out a lot.</p></div><div class="ch" data-i="1"><p class="num">02</p><h2>Nothing in the supermarket felt right.</h2><p>The drinks we kept picking up were full of sugar and additives, when we were so careful about what we put into our bodies the rest of the time.</p></div><div class="ch" data-i="2"><p class="num">03</p><h2>So we started mixing our own.</h2><p>We began pre-mixing drinks for pres with ingredients we actually trusted. Then we could just enjoy the night with our friends.</p></div><div class="ch" data-i="3"><p class="num">04</p><h2>Then it snowballed.</h2><p>FRANK. started as a decision on a night out. Once we got past the imposter syndrome and took it seriously, we funded it ourselves through our placement years.</p></div><div class="ch" data-i="4"><p class="num">05</p><h2>We heard no a lot.</h2><p>As young women, people didn’t always believe we could actually do this. We kept going anyway, and next summer we launch at FrankFest.</p></div>
+    <div class="ch on" data-i="0"><p class="num">01</p><h2>It started in freshers’ week.</h2><p>Three best friends who met in our first week at Durham Uni. Like most students, we were out a lot.</p></div><div class="ch" data-i="1"><p class="num">02</p><h2>One summer, one idea.</h2><p>The idea came to us on long walks one summer, and our first homemade batches came that same summer.</p></div><div class="ch" data-i="2"><p class="num">03</p><h2>Working all hours.</h2><p>We took on part-time work for a lawyer, who helped with our legal side in return, and kept developing the recipes late into the night.</p></div><div class="ch" data-i="3"><p class="num">04</p><h2>Then we decided.</h2><p>FRANK. started as a decision on a night out, and it has been snowballing ever since.</p></div><div class="ch" data-i="4"><p class="num">05</p><h2>Completely out of our depth.</h2><p>Founders’ events where everyone else seemed to know exactly what they were doing. We kept turning up anyway.</p></div><div class="ch" data-i="5"><p class="num">06</p><h2>Building FRANK. HQ.</h2><p>All while juggling placement years and bar shifts at independent bars, to build relationships and afford our first production run.</p></div><div class="ch" data-i="6"><p class="num">07</p><h2>Off to Poland.</h2><p>Poppy and Yaz went to Poland to meet our vodka supplier.</p></div><div class="ch" data-i="7"><p class="num">08</p><h2>New Year’s.</h2><p>Our friends trying FRANK. for the first time at our big New Year’s party.</p></div><div class="ch" data-i="8"><p class="num">09</p><h2>Next stop, FrankFest.</h2><p>Our festival, on a country estate just outside Worcester. Summer 2027.</p></div>
   </div></div>
   <div class="pics">
-    <figure class="card" data-ch="0" style="--r:-4deg;--x:18px"><span class="lbl">Photo coming soon<br><b>The three of you in freshers’ week</b></span></figure><figure class="card" data-ch="0" style="--r:5deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>A big night out</b></span></figure><figure class="card" data-ch="1" style="--r:-8deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Pres, the before</b></span></figure><figure class="card" data-ch="1" style="--r:3deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>The supermarket drinks aisle</b></span></figure><figure class="card" data-ch="2" style="--r:-5deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Your first homemade batch</b></span></figure><figure class="card" data-ch="2" style="--r:8deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>Friends trying it at pres</b></span></figure><figure class="card" data-ch="2" style="--r:-2deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Ingredients on the kitchen counter</b></span></figure><figure class="card" data-ch="3" style="--r:6deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>The night you decided</b></span></figure><figure class="card" data-ch="3" style="--r:-9deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Early can sketches</b></span></figure><figure class="card" data-ch="3" style="--r:4deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>Placement year</b></span></figure><figure class="card" data-ch="4" style="--r:-4deg;--x:18px"><span class="lbl">Photo coming soon<br><b>The first real cans</b></span></figure><figure class="card" data-ch="4" style="--r:7deg;--x:-18px"><img src="estate-house.jpg" alt="The country house near Worcester where FrankFest will be held" loading="lazy"></figure>
+    <figure class="card" data-ch="0" style="--r:-4deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Freshers’ week</b></span></figure><figure class="card" data-ch="0" style="--r:5deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>A big night out</b></span></figure><figure class="card" data-ch="0" style="--r:-8deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Pres, the before</b></span></figure><figure class="card" data-ch="1" style="--r:3deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>Summer walks where it all started</b></span></figure><figure class="card" data-ch="1" style="--r:-5deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Our first homemade batches</b></span></figure><figure class="card" data-ch="2" style="--r:7deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>Working all night</b></span></figure><figure class="card" data-ch="2" style="--r:-2deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Recipe testing on the side</b></span></figure><figure class="card" data-ch="3" style="--r:6deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>The night we decided</b></span></figure><figure class="card" data-ch="4" style="--r:-7deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Founders’ events</b></span></figure><figure class="card" data-ch="5" style="--r:4deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>Building FRANK. HQ</b></span></figure><figure class="card" data-ch="5" style="--r:-4deg;--x:18px"><span class="lbl">Photo coming soon<br><b>Bar shifts</b></span></figure><figure class="card" data-ch="6" style="--r:6deg;--x:-18px"><span class="lbl">Photo coming soon<br><b>Poppy and Yaz in Poland</b></span></figure><figure class="card" data-ch="7" style="--r:-3deg;--x:18px"><span class="lbl">Photo coming soon<br><b>New Year’s party</b></span></figure><figure class="card" data-ch="8" style="--r:5deg;--x:-18px"><img src="estate-house.jpg" alt="The country house near Worcester where FrankFest will be held" loading="lazy"></figure>
   </div>
 </section>
 <div class="hero2 ph" role="img" aria-label="Photo coming soon"><span class="lbl">Photo coming soon · FRANK. cans on ice</span></div>

@@ -82,7 +82,7 @@ nav .join:hover{background:var(--cream);color:var(--ink)}
 .can.on{transform:translateY(-22px)}
 .can.on .nm{opacity:1}
 .can:focus-visible{outline:2px solid var(--red);outline-offset:6px}
-.huge{display:inline-block;margin:clamp(30px,4vw,60px) 0 0;font-weight:900;color:var(--red);text-transform:uppercase;line-height:.86;letter-spacing:-.035em;white-space:nowrap;font-size:11.6vw;padding-bottom:clamp(26px,3vw,44px)}
+.huge{display:inline-block;margin:clamp(30px,4vw,60px) 0 0;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--red);background:linear-gradient(to top,var(--red) var(--fill,0%),transparent var(--fill,0%));-webkit-background-clip:text;background-clip:text;text-transform:uppercase;line-height:.86;letter-spacing:-.035em;white-space:nowrap;font-size:11.6vw;padding-bottom:clamp(26px,3vw,44px)}
 /* Photo band with sliding cards */
 .band{position:relative;height:clamp(560px,62vw,820px);overflow:hidden}
 .band .ph{position:absolute;inset:0}
@@ -95,7 +95,7 @@ nav .join:hover{background:var(--cream);color:var(--ink)}
 .card small{display:block;margin-top:14px;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .card small em{font-style:normal;color:var(--red);margin-right:8px}
 /* Story teaser */
-.story{display:grid;grid-template-columns:minmax(0,500px) 1fr;gap:0;padding:clamp(56px,6vw,90px) var(--pad);align-items:stretch}
+.story{display:grid;grid-template-columns:minmax(0,500px) 1fr;gap:0;padding:clamp(56px,6vw,90px) var(--pad) 0;align-items:stretch}
 .story .pic{border-radius:22px;aspect-ratio:46/57;overflow:hidden}
 .story .side{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding-left:clamp(24px,8vw,200px)}
 .say{position:absolute;left:clamp(-210px,-14vw,-120px);top:16%;margin:0;font-weight:900;text-transform:uppercase;font-size:clamp(44px,5vw,72px);line-height:.92;letter-spacing:-.03em;color:var(--ink);-webkit-text-stroke:.14em var(--cream);paint-order:stroke fill}
@@ -106,7 +106,7 @@ nav .join:hover{background:var(--cream);color:var(--ink)}
 .pill.red{background:var(--red);border-color:var(--red);color:var(--cream)}
 .pill.red:hover{background:var(--ink);border-color:var(--ink)}
 /* FrankFest teaser */
-.fest{padding:0 var(--pad) clamp(70px,8vw,120px)}
+.fest{padding:clamp(20px,3vw,40px) var(--pad) clamp(70px,8vw,120px)}
 .fest .pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1500/700;background:var(--ph)}
 .fest .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .fest .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:clamp(28px,4vw,60px)!important;text-align:center;padding:20px}
@@ -174,7 +174,7 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
 </div></a></div>
 
 <header class="hero">
-  <div class="ph" role="img" aria-label="Photo coming soon"><span class="lbl">Photo coming soon · friends on a night out</span></div>
+  <div class="ph" role="img" aria-label="Photo coming soon"><span class="lbl">Video coming soon · friends on a night out</span></div>
   <nav><a class="logo" href="index.html"><img src="logo-cream.png" alt="FRANK." width="600" height="139"></a><div class="links"><a href="shop.html">Shop</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div><a class="join" href="#signup">Join the list</a></nav>
   <div class="mid">
     <h1 style="margin:0"><img class="biglogo sticker" src="logo.png" alt="FRANK. Proper cocktails, honest ingredients" width="600" height="139"></h1>
@@ -185,6 +185,15 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
     <span>8% ABV</span><span>No added sugar</span><span>Female founded</span><span>Vodka &amp; tequila</span><span>FrankFest 2027</span>
   </div></div>
 </header>
+
+<section class="story">
+  <div class="pic ph" role="img" aria-label="Photo coming soon"><span class="lbl">Photo coming soon · Poppy, Becca &amp; Yasmine</span></div>
+  <div class="side">
+    <h2 class="say">Let’s be<br><span>Frank.</span></h2>
+    <p>Three best friends who met in freshers’ week at Durham Uni and turned one summer’s idea into FRANK. It took late nights, bar shifts and a trip to Poland to get here.</p>
+    <a class="pill" href="story.html">Our story</a>
+  </div>
+</section>
 
 <section class="flav" aria-label="Our cocktails">
   <div class="flavrow">
@@ -204,6 +213,13 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
   <p class="huge" id="huge">Proper<br class="m"> cocktails</p>
 </section>
 
+<section class="fest" aria-label="FrankFest">
+  <div class="pic"><img src="estate-house.jpg" alt="The country house near Worcester where FrankFest will be held" width="1600" height="1005" loading="lazy">
+    <div class="over"><p class="ff">FrankFest</p><p class="when">Summer 2027</p></div>
+  </div>
+  <div class="row"><p>Our festival. A weekend of house and garage on a country estate just outside Worcester. Line-up to be revealed.</p><div class="btns"><a class="pill" href="frankfest.html">Find out more</a><a class="pill red" href="#signup">Get discounted tickets</a></div></div>
+</section>
+
 <section class="band" aria-label="Why FRANK.">
   <div class="ph" role="img" aria-label="Photo coming soon"><span class="lbl">Photo coming soon · pres with friends</span></div>
   <div class="cards"><div class="track">
@@ -216,22 +232,6 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
     <div class="card" aria-hidden="true"><b>Every single one printed on the front of the can.</b><small><em>03</em>Honest ingredients</small></div>
     <div class="card" aria-hidden="true"><b>Made for pres, parties, picnics and festivals.</b><small><em>04</em>Good times</small></div>
   </div></div>
-</section>
-
-<section class="story">
-  <div class="pic ph" role="img" aria-label="Photo coming soon"><span class="lbl">Photo coming soon · Poppy, Becca &amp; Yasmine</span></div>
-  <div class="side">
-    <h2 class="say">Let’s be<br><span>Frank.</span></h2>
-    <p>Three best friends who met in our first week at Durham Uni. Nothing in the supermarket gave us a drink we actually trusted on a night out, so we started mixing our own.</p>
-    <a class="pill" href="story.html">Our story</a>
-  </div>
-</section>
-
-<section class="fest" aria-label="FrankFest">
-  <div class="pic"><img src="estate-house.jpg" alt="The country house near Worcester where FrankFest will be held" width="1600" height="1005" loading="lazy">
-    <div class="over"><p class="ff">FrankFest</p><p class="when">Summer 2027</p></div>
-  </div>
-  <div class="row"><p>Our festival. A weekend of house and garage on a country estate just outside Worcester. Line-up to be revealed.</p><div class="btns"><a class="pill" href="frankfest.html">Find out more</a><a class="pill red" href="#signup">Get discounted tickets</a></div></div>
 </section>
 
 <footer id="signup">
@@ -265,10 +265,14 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
 var cans=document.querySelectorAll('.can'),fn=document.getElementById('fn'),fk=document.getElementById('fk'),fd=document.getElementById('fd');
 cans.forEach(function(c){function pick(){cans.forEach(function(x){x.classList.toggle('on',x===c);});fn.innerHTML=c.dataset.n;fk.textContent=c.dataset.k;fd.textContent=c.dataset.d;}
   c.addEventListener('click',pick);c.addEventListener('mouseenter',pick);});
+/* The giant words fill up with red like a glass being poured as you scroll */
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pour(){var r=h.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight*0.75);h.style.setProperty('--fill',calm?'100%':(Math.max(0,Math.min(1,p))*100).toFixed(1)+'%');}
+addEventListener('scroll',pour,{passive:true});
 /* Giant red line always fills the width exactly */
 var h=document.getElementById('huge');
 function fit(){h.style.fontSize='100px';var cs=getComputedStyle(h.parentNode),w=h.parentNode.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);h.style.fontSize=(100*w/h.getBoundingClientRect().width)+'px';}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();addEventListener('resize',fit);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();addEventListener('resize',fit);pour();
 /* Sign-ups go to the FRANK. waitlist Google Sheet */
 var SHEET_URL='https://script.google.com/macros/s/AKfycbwCK6EPYF2QtTQQ2xajNp3fJkmfOmAqqle2hTQ_D4uOKV5w3y5AJ4onCtrIZUjclpCM/exec';
 var f=document.querySelector('form[name=waitlist]'),msg=f.querySelector('.msg');
