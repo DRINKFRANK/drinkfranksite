@@ -281,20 +281,24 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 .pen-arrow.a2 path{stroke-width:1.9}
 .photo-m{display:none}@media(max-width:860px){.hero .photo{position:relative;height:auto;aspect-ratio:auto;min-height:0;width:100%;background:#000;-webkit-mask-image:none;mask-image:none}.photo-m{display:block;width:100%;height:auto}.hero .photo::after{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(180deg,#000,rgba(0,0,0,0));pointer-events:none}nav .links a.ul{display:inline-flex}nav .links a.join{display:none}nav .links{gap:22px}}@media(max-width:380px){nav .links{gap:16px;font-size:11px;letter-spacing:.12em}nav>a img{height:28px}}
 
-.legal{max-width:760px;margin:0 auto;padding:clamp(30px,4vw,60px) var(--pad) clamp(70px,8vw,110px)}
+.legal{padding:clamp(30px,4vw,60px) clamp(18px,2.8vw,40px) clamp(70px,8vw,110px)}
+.legal .lhead{max-width:1100px}
 .legal .eyeb{margin:0;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-.legal h1{margin:12px 0 0;font-weight:900;text-transform:uppercase;font-size:clamp(40px,5vw,68px);line-height:.92;letter-spacing:-.035em}
-.legal .upd{margin:14px 0 0;font-size:14px;color:#4a453e}
-.legal h2{margin:42px 0 0;font-weight:900;font-size:clamp(21px,2vw,26px);letter-spacing:-.015em}
+.legal h1{margin:14px 0 0;font-weight:900;text-transform:uppercase;font-size:clamp(48px,6.4vw,100px);line-height:.9;letter-spacing:-.035em}
+.legal .upd{margin:18px 0 0;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4a453e}
+.legal .lbody{max-width:720px;margin-top:clamp(40px,5vw,70px)}
+.legal h2{margin:clamp(40px,4vw,56px) 0 0;font-weight:900;text-transform:uppercase;font-size:clamp(24px,2.3vw,34px);line-height:.98;letter-spacing:-.025em}
+.legal .lbody>h2:first-child{margin-top:0}
 .legal p,.legal li{font-size:16px;line-height:1.65;color:#1f1c19}
-.legal p{margin:12px 0 0}
-.legal ul{margin:12px 0 0;padding-left:22px}
-.legal li{margin:6px 0 0}
+.legal p{margin:14px 0 0}
+.legal ul{margin:14px 0 0;padding-left:20px}
+.legal li{margin:8px 0 0}
 .legal a{color:var(--red);text-underline-offset:3px}
-.legal table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:15px}
-.legal th,.legal td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1.5px solid rgba(17,17,17,.15);line-height:1.5}
-.legal th{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.legal .todo{margin:18px 0 0;padding:12px 16px;border:2px dashed var(--red);border-radius:10px;font-weight:700;font-size:15px;color:var(--red)}
+.legal table{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:15px}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:2px solid var(--ink);line-height:1.5}
+.legal td{border-bottom:1px solid rgba(17,17,17,.2)}
+.legal th{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.legal td:first-child{font-weight:700}
 </style>
 <style>.sf-consent{margin:12px 0 0;font-size:13px;line-height:1.5;max-width:460px;opacity:.95}.sf-consent a{color:inherit;text-underline-offset:3px}
 .popconsent{flex-basis:100%;margin:10px 0 0;font-size:12.5px;line-height:1.5}.popconsent a{color:inherit;text-underline-offset:3px}
@@ -308,9 +312,10 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 <header class="snav"><a class="slogo" href="index.html"><img src="logo.png" alt="FRANK. home" width="600" height="139"></a><div class="slinks" role="navigation" aria-label="Main"><a href="shop.html">Shop</a><a href="events.html">Events</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div></header>
 <div role="navigation" aria-label="Back"><a class="sback" href="index.html" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← Back</a></div>
 <main id="main" class="legal">
-  <p class="eyeb">Legal</p>
+  <div class="lhead"><p class="eyeb">Legal</p>
   <h1>Cookie policy</h1>
-  <p class="upd">Last updated 21 December 2026</p>
+  <p class="upd">Last updated 21 December 2026</p></div>
+<div class="lbody">
 
 <p>A cookie is a small file a website saves on your device. Sites can also save small bits of information using your browser’s local or session storage. This page lists everything drinkfrank.co.uk saves.</p>
 <h2>What we use</h2>
@@ -326,6 +331,7 @@ nav .links a.ul:hover{text-decoration:none}nav .links a.ul::after{transform-orig
 <h2>Questions</h2>
 <p>Email <a href="mailto:team@drinkfrank.co.uk">team@drinkfrank.co.uk</a>. See our <a href="privacy.html">privacy policy</a> for how we handle personal information.</p>
 
+</div>
 </main>
 <div class="sfoot" id="signup" role="contentinfo">
   <div class="sf-top">
