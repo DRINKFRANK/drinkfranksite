@@ -99,26 +99,31 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
 
 .ev{padding:0 0 clamp(70px,8vw,120px)}
 .eye{margin:0;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-/* Intro: photo on the right, big sticker heading hanging over its left edge (like Better Sundays' "Good drinks" block) */
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);padding:clamp(30px,4vw,60px) var(--pad) 0;align-items:end}
-.intro .ihead{position:relative;z-index:2;padding-bottom:clamp(10px,2vw,30px)}
-.intro h1{margin:14px 0 0;font-weight:900;text-transform:uppercase;font-size:clamp(48px,6.6vw,104px);line-height:.9;letter-spacing:-.035em;color:var(--ink);-webkit-text-stroke:.12em var(--bg);paint-order:stroke fill;white-space:nowrap;font-size:clamp(52px,7.4vw,118px)}
-.intro h1 span{color:var(--red)}
-.intro .lead{margin:28px 0 0;max-width:330px;font-size:16px;line-height:1.6}
-.intro .pic{position:relative;z-index:1;margin:0 0 0 clamp(-200px,-12vw,-80px);border-radius:14px;overflow:hidden;aspect-ratio:5/4}
-.intro .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-/* How it works: open columns, no boxes */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,5vw,90px);margin:clamp(90px,10vw,150px) 0 0;padding:0 var(--pad);list-style:none}
-.how em{display:block;font-style:normal;font-weight:900;font-size:clamp(40px,4vw,58px);line-height:1;letter-spacing:-.03em;color:var(--red)}
-.how b{display:block;margin-top:18px;font-weight:900;font-size:20px;letter-spacing:-.01em}
-.how span{display:block;margin-top:8px;max-width:300px;font-size:15px;line-height:1.6}
-/* Promise as one big line */
-.promise{margin:clamp(80px,9vw,130px) 0 0;padding:0 var(--pad);font-weight:900;text-transform:uppercase;font-size:clamp(30px,3.9vw,58px);line-height:.98;letter-spacing:-.03em;max-width:1180px}
+/* A story down the page: text and photos zig-zag, joined by hand-drawn arrows */
+.row{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,28px);padding:0 var(--pad)}
+.ph2{margin:0;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(17,17,17,.45)}
+.ph2 img{display:block;width:100%;height:100%;object-fit:cover}
+.arrow{position:absolute;z-index:3;pointer-events:none;overflow:visible}
+.arrow path{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.r1{padding-top:clamp(30px,4vw,60px)}
+.r1 h1{grid-column:1/9;margin:14px 0 0;font-weight:900;text-transform:uppercase;font-size:clamp(44px,5.4vw,84px);line-height:.92;letter-spacing:-.035em}
+.r1 h1 span{color:var(--red)}
+.r1 .lead{grid-column:1/5;margin:26px 0 0;font-size:16px;line-height:1.6}
+.r2{margin-top:clamp(-150px,-9vw,-60px)}
+.r2 .ph2{grid-column:6/13;aspect-ratio:4/3}
+.step{align-self:end}
+.step em{display:block;font-style:normal;font-weight:900;font-size:15px;letter-spacing:.06em;color:var(--red)}
+.step b{display:block;margin-top:8px;font-weight:900;text-transform:uppercase;font-size:clamp(24px,2.3vw,34px);line-height:.98;letter-spacing:-.025em}
+.step span{display:block;margin-top:12px;max-width:320px;font-size:15px;line-height:1.6}
+.r2 .step{grid-column:1/5;grid-row:1;padding-bottom:clamp(10px,3vw,50px)}
+.r3{margin-top:clamp(70px,8vw,120px)}
+.r3 .ph2{grid-column:1/6;aspect-ratio:4/4.6}
+.r3 .step{grid-column:7/11;align-self:center}
+.r4{margin-top:clamp(50px,6vw,90px)}
+.r4 .ph2{grid-column:5/13;aspect-ratio:16/9}
+.r4 .step{grid-column:1/5;grid-row:1;align-self:start;padding-top:clamp(20px,4vw,60px)}
+.promise{grid-column:3/11;margin:clamp(90px,10vw,150px) 0 0;text-align:center;font-weight:900;font-size:clamp(22px,2.2vw,32px);line-height:1.25;letter-spacing:-.015em}
 .promise span{color:var(--red)}
-/* Full-bleed photo band, edge to edge */
-.band2{position:relative;display:grid;grid-template-columns:1.25fr 1fr;margin:clamp(80px,9vw,130px) 0 0;height:clamp(380px,46vw,700px)}
-.band2 img{display:block;width:100%;height:100%;object-fit:cover}
-.band2 .tag{position:absolute;left:50%;bottom:clamp(24px,4vw,56px);transform:translateX(-62%);margin:0;font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.6vw,72px);line-height:.9;letter-spacing:-.03em;color:var(--ink);-webkit-text-stroke:.14em var(--bg);paint-order:stroke fill;white-space:nowrap}
 /* Booking: heading left, open form right (like Better Sundays' Stay in touch) */
 .bookwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,6vw,120px);margin:clamp(80px,9vw,130px) 0 0;padding:0 var(--pad)}
 .bookwrap h2{margin:0;font-weight:900;text-transform:uppercase;font-size:clamp(40px,4.6vw,68px);line-height:.92;letter-spacing:-.03em}
@@ -138,6 +143,21 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
 .done h3{margin:0;font-weight:900;font-size:28px;text-transform:uppercase;letter-spacing:-.02em}
 .done p{margin:8px 0 0;color:var(--muted)}
 .err{margin:12px 0 0;color:var(--red);font-weight:700}.err:empty{display:none}
+@media (max-width:860px){
+  .row{display:block}
+  .r1 .lead{max-width:420px}
+  .r2,.r3,.r4{margin-top:56px}
+  .ph2{aspect-ratio:4/3.4!important}
+  .r3 .ph2{width:86%}
+  .r4 .ph2{width:92%;margin-left:auto}
+  .step{margin-top:22px}
+  .arrow{display:none}
+  .arrow.m{display:block;position:relative;margin:26px auto 0;width:40px;height:70px}
+  .promise{margin-top:70px}
+  .bookwrap{grid-template-columns:1fr}
+}
+@media (min-width:861px){.arrow.m{display:none}}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 @media (max-width:860px){
   .intro{grid-template-columns:1fr}
@@ -162,24 +182,31 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
 <header class="snav"><a class="slogo" href="index.html"><img src="logo.png" alt="FRANK. home" width="600" height="139"></a><div class="slinks" role="navigation" aria-label="Main"><a href="shop.html">Shop</a><a href="events.html" aria-current="page">Events</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div></header>
 <a class="sback" href="index.html" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← Back</a>
 <main class="ev">
-  <section class="intro">
-    <div class="ihead">
-      <p class="eye">Events</p>
-      <h1>FRANK.<br>at your<br><span>event.</span></h1>
-      <p class="lead">Order FRANK. for your party, wedding, family do, office do or any celebration, and our bartenders come along for free.</p>
-    </div>
-    <figure class="pic"><img src="ph-garden-party.jpg" alt="Friends around a long table under fairy lights and bunting"></figure>
-  </section>
-  <ol class="how" aria-label="How it works">
-    <li><em>01</em><b>You order FRANK.</b><span>Tell us the date, where it is and roughly how many guests.</span></li>
-    <li><em>02</em><b>Bartenders come free</b><span>Our bartenders pour for your guests at no extra cost.</span></li>
-    <li><em>03</em><b>Exclusive event price</b><span>Events get exclusive discounts on FRANK.</span></li>
-  </ol>
-  <p class="promise">Didn’t drink it all? We’ll take back any cans you don’t drink and give you <span>your money back in full.</span></p>
-  <div class="band2">
-    <img src="ph-nash-games.jpg" alt="Friends playing badminton on the lawn on a summer afternoon" loading="lazy" style="object-position:40% 60%">
-    <img src="ph-night-dinner.jpg" alt="Friends at a candlelit dinner table late into the evening" loading="lazy" style="object-position:50% 70%">
-    <p class="tag" aria-hidden="true">Any celebration.</p>
+  <div class="row r1">
+    <h1><span class="eye" style="display:block;margin-bottom:14px">Events</span>FRANK. at your <span>next event.</span></h1>
+    <p class="lead">Order FRANK. for your party, wedding, family do, office do or any celebration, and our bartenders come along for free.</p>
+    <svg class="arrow" aria-hidden="true" viewBox="0 0 220 150" style="left:calc(var(--pad) + 25%);top:calc(100% + 6px);width:clamp(120px,13vw,200px)"><path d="M6 8 C 40 4, 92 18, 118 52 S 160 120, 206 128"/><path d="M188 114 L 207 128 L 186 139"/></svg>
+  </div>
+  <div class="row r2">
+    <figure class="ph2"><img src="ph-garden-party.jpg" alt="Friends around a long table under fairy lights and bunting" style="object-position:50% 60%"></figure>
+    <svg class="arrow m" aria-hidden="true" viewBox="0 0 40 70"><path d="M20 4 C 12 22, 28 36, 19 62"/><path d="M10 52 L 19 64 L 28 53"/></svg>
+    <div class="step"><em>01</em><b>You order FRANK.</b><span>Tell us the date, where it is and roughly how many guests.</span></div>
+    <svg class="arrow" aria-hidden="true" viewBox="0 0 200 170" style="left:calc(var(--pad) + 8%);top:calc(100% - 4px);width:clamp(90px,9vw,140px)"><path d="M150 6 C 160 50, 120 70, 80 84 S 22 120, 30 160"/><path d="M16 144 L 30 162 L 44 146"/></svg>
+  </div>
+  <div class="row r3">
+    <svg class="arrow m" aria-hidden="true" viewBox="0 0 40 70"><path d="M20 4 C 12 22, 28 36, 19 62"/><path d="M10 52 L 19 64 L 28 53"/></svg>
+    <figure class="ph2"><img src="ph-night-dinner.jpg" alt="Friends at a candlelit dinner table late into the evening" loading="lazy" style="object-position:50% 65%"></figure>
+    <div class="step"><em>02</em><b>Our bartenders come free.</b><span>They pour for your guests all night, at no extra cost.</span></div>
+    <svg class="arrow" aria-hidden="true" viewBox="0 0 220 160" style="left:56%;top:calc(100% - 6px);width:clamp(100px,10vw,160px)"><path d="M10 10 C 30 70, 90 96, 130 92 S 196 110, 204 150"/><path d="M190 136 L 205 152 L 214 132"/></svg>
+  </div>
+  <div class="row r4">
+    <svg class="arrow m" aria-hidden="true" viewBox="0 0 40 70"><path d="M20 4 C 12 22, 28 36, 19 62"/><path d="M10 52 L 19 64 L 28 53"/></svg>
+    <figure class="ph2"><img src="ph-nash-games.jpg" alt="Friends playing badminton on the lawn on a summer afternoon" loading="lazy" style="object-position:40% 62%"></figure>
+    <div class="step"><em>03</em><b>You get an exclusive event price.</b><span>Events get exclusive discounts on FRANK.</span></div>
+    <svg class="arrow" aria-hidden="true" viewBox="0 0 200 150" style="left:42%;top:calc(100% + 18px);width:clamp(100px,10vw,150px)"><path d="M190 8 C 150 30, 120 20, 96 52 S 70 120, 40 140"/><path d="M40 118 L 38 142 L 60 138"/></svg>
+  </div>
+  <div class="row">
+    <p class="promise">Didn’t drink it all? We’ll take back any cans you don’t drink and give you <span>your money back in full.</span></p>
   </div>
   <section class="bookwrap" id="book" aria-label="Book your event">
     <div>
