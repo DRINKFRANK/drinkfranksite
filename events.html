@@ -102,7 +102,11 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
 .eye{margin:0;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
 .ev h1{margin:12px 0 0;font-weight:900;font-size:clamp(40px,5vw,72px);line-height:.98;letter-spacing:-.035em}
 .ev .lead{margin:20px 0 0;font-size:18px;line-height:1.55;max-width:500px;color:#2b2724}
-.ev-pic{border-radius:22px;aspect-ratio:4/3;background:#ddd5c0;position:relative}
+.ev-pic{border-radius:22px;aspect-ratio:4/3;background:#ddd5c0;position:relative;overflow:hidden}
+.ev-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px);margin:clamp(14px,2vw,26px) 0 0}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+@media (max-width:620px){.gal{grid-template-columns:1fr 1fr}.gal img:last-child{display:none}}
 .ev-pic span{position:absolute;left:22px;top:20px;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .deal{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin:clamp(44px,5vw,70px) 0 0;padding:0;list-style:none}
 .deal li{background:#fff;border-radius:18px;padding:24px 22px}
@@ -145,13 +149,18 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
       <h1>FRANK. at your event.</h1>
       <p class="lead">Order FRANK. for your party, wedding or brand night and our bartenders come along for free.</p>
     </div>
-    <div class="ev-pic" role="img" aria-label="Video coming soon"><span>Video coming soon</span></div>
+    <div class="ev-pic"><img src="ph-ev-mountain.jpg" alt="A long candlelit dinner table at dusk with the mountains behind"></div>
   </div>
   <ol class="deal" aria-label="How it works">
     <li><em>01</em><b>You order FRANK.</b><span>Tell us the date, where it is and roughly how many guests.</span></li>
     <li><em>02</em><b>Bartenders come free</b><span>Our bartenders pour for your guests at no extra cost.</span></li>
     <li><em>03</em><b>Exclusive event price</b><span>Events get exclusive discounts on FRANK.</span></li>
   </ol>
+  <div class="gal" aria-label="FRANK. at events">
+    <img src="ph-ev-pergola.jpg" alt="Guests at a long table under a wooden pergola" loading="lazy" style="object-position:50% 70%">
+    <img src="ph-decks.jpg" alt="Friends dancing behind the DJ decks" loading="lazy" style="object-position:50% 40%">
+    <img src="ph-ev-night.jpg" alt="A candlelit dinner party late at night" loading="lazy" style="object-position:40% 75%">
+  </div>
   <section class="bookwrap" id="book" aria-label="Book your event">
     <h2>Book your event</h2>
     <p class="sub">Fill this in and it comes straight to the FRANK. team. We’ll reply by email.</p>
