@@ -178,14 +178,18 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
 }
 @media (max-width:520px){.grid2{grid-template-columns:1fr}}
 </style>
+<style>.sf-consent{margin:12px 0 0;font-size:13px;line-height:1.5;max-width:460px;opacity:.95}.sf-consent a{color:inherit;text-underline-offset:3px}
+.popconsent{flex-basis:100%;margin:10px 0 0;font-size:12.5px;line-height:1.5}.popconsent a{color:inherit;text-underline-offset:3px}
+</style>
 <link rel="stylesheet" href="chrome.css">
 </head>
 <body>
 <script src="age-gate.js"></script>
+<a class="skip" href="#main">Skip to content</a>
 <div class="sbar"><a href="#signup" aria-label="Sign up for discounted FrankFest tickets"><div class="strack" aria-hidden="true"><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span></div></a></div>
 <header class="snav"><a class="slogo" href="index.html"><img src="logo.png" alt="FRANK. home" width="600" height="139"></a><div class="slinks" role="navigation" aria-label="Main"><a href="shop.html">Shop</a><a href="events.html" aria-current="page">Events</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div></header>
-<a class="sback" href="index.html" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← Back</a>
-<main class="ev">
+<div role="navigation" aria-label="Back"><a class="sback" href="index.html" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){history.back();return false}">← Back</a></div>
+<main id="main" class="ev">
   <div class="row r1">
     <h1><span class="eye" style="display:block;margin-bottom:14px">Events</span>FRANK. at your <span>next event.</span></h1>
     <p class="lead">Order FRANK. for your party, wedding, family do, office do or any celebration, and our bartenders come along for free. So do the professional photos.</p>
@@ -229,7 +233,7 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
       </div>
       <button class="go" type="submit">Send request</button>
       <p class="err" role="alert"></p>
-      <p class="small">Everyone drinking FRANK. must be 18 or over.</p>
+      <p class="small">You must be 18 or over to book, and everyone drinking FRANK. must be 18 or over. We’ll only use these details to reply about your event. See our <a href="privacy.html">privacy policy</a>.</p>
     </form>
     <div class="bform done" id="bdone" hidden role="status"><h3>Request sent. Cheers!</h3><p>We’ll get back to you at <b id="bwho"></b>.</p></div>
     </div>
@@ -240,8 +244,8 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
     <div>
       <img class="sf-logo" src="logo-cream.png" alt="FRANK." width="600" height="139">
       <div class="sf-cols">
-        <div><h3>Explore</h3><a href="shop.html">Shop</a><a href="events.html">Events</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div>
-        <div><h3>Say hello</h3><a href="https://substack.com/@drinkfrank">Substack</a><a href="mailto:team@drinkfrank.co.uk">Email us</a></div>
+        <div><h2 class="sfh">Explore</h2><a href="shop.html">Shop</a><a href="events.html">Events</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div>
+        <div><h2 class="sfh">Say hello</h2><a href="https://substack.com/@drinkfrank">Substack</a><a href="mailto:team@drinkfrank.co.uk">Email us</a></div><div><h2 class="sfh">Legal</h2><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="refunds.html">Refunds</a></div>
       </div>
     </div>
     <div class="sf-sign">
@@ -253,6 +257,7 @@ nav .links a[aria-current]{text-decoration:underline;text-underline-offset:5px;t
         <input id="sfem" type="email" name="email" placeholder="you@example.com" required>
         <button type="submit">Count me in</button>
         <p class="msg" role="status"></p>
+        <p class="sf-consent">You must be 18 or over to sign up. We’ll only email you about FRANK. and FrankFest, and you can unsubscribe any time. See our <a href="privacy.html">privacy policy</a>.</p>
       </form>
       <p class="sf-resp">18+ Please drink responsibly.</p>
     </div>
@@ -306,7 +311,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
 body.popopen{overflow:hidden}
 @media(max-width:480px){.popform button[type=submit]{flex:1 1 100%;padding:15px}}
 </style>
-<div class="pop" id="pop" hidden><div class="popbg" data-close></div><div class="popcard" role="dialog" aria-modal="true" aria-labelledby="popt"><button class="popx" type="button" aria-label="Close" data-close>×</button><p class="popeye">FrankFest · Summer 2027</p><h2 id="popt">Get discounted FrankFest tickets</h2><p class="popsub">Join the list and you’ll get discounted tickets before anyone else.</p><form class="popform" name="waitlist-pop" method="POST"><p hidden><label>Leave this empty <input name="bot-field"></label></p><span class="popfield"><svg class="pen epen" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M38.3,0.0 C157.6,3.8 276.8,8.7 384.5,0.2 Q393.3,3.0 392.2,18.0 C391.3,35.7 395.0,64.1 390.3,83.2 Q391.8,98.8 380.4,92.2 C260.8,98.1 144.1,94.7 10.3,92.0 Q4.6,99.1 -2.6,86.8 C2.9,61.4 1.1,37.7 3.7,10.7 Q2.9,1.0 7.5,2.0 C19.5,2.6 33.5,2.4 45.5,3.2"/></svg><input type="email" name="email" placeholder="Your email" required aria-label="Your email"></span><button type="submit">Count me in</button><p class="popmsg" role="status"></p></form></div></div>
+<div class="pop" id="pop" hidden><div class="popbg" data-close></div><div class="popcard" role="dialog" aria-modal="true" aria-labelledby="popt"><button class="popx" type="button" aria-label="Close" data-close>×</button><p class="popeye">FrankFest · Summer 2027</p><h2 id="popt">Get discounted FrankFest tickets</h2><p class="popsub">Join the list and you’ll get discounted tickets before anyone else.</p><form class="popform" name="waitlist-pop" method="POST"><p hidden><label>Leave this empty <input name="bot-field"></label></p><span class="popfield"><svg class="pen epen" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M38.3,0.0 C157.6,3.8 276.8,8.7 384.5,0.2 Q393.3,3.0 392.2,18.0 C391.3,35.7 395.0,64.1 390.3,83.2 Q391.8,98.8 380.4,92.2 C260.8,98.1 144.1,94.7 10.3,92.0 Q4.6,99.1 -2.6,86.8 C2.9,61.4 1.1,37.7 3.7,10.7 Q2.9,1.0 7.5,2.0 C19.5,2.6 33.5,2.4 45.5,3.2"/></svg><input type="email" name="email" placeholder="Your email" required aria-label="Your email"></span><button type="submit">Count me in</button><p class="popmsg" role="status"></p><p class="popconsent">18+ only. We’ll only email you about FRANK. and FrankFest. Unsubscribe any time. <a href="privacy.html">Privacy policy</a></p></form></div></div>
 <script>
 /* Sign-up buttons open a pop-up with the email box instead of scrolling to the bottom */
 (function(){var pop=document.getElementById('pop');if(!pop)return;
