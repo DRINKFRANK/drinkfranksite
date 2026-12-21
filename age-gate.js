@@ -28,8 +28,15 @@ html.ag-lock,html.ag-lock body{overflow:hidden}';
     '<div class="ag-sorry" hidden><h2>Sorry,<br><span>not yet.</span></h2>'+
     '<p>You need to be 18 or over to visit FRANK.</p></div>'+
     '<small>Please drink responsibly · <a href="https://www.drinkaware.co.uk/" rel="noopener">drinkaware.co.uk</a></small></div>';
-  function show(){document.body.insertBefore(el,document.body.firstChild);document.documentElement.classList.add('ag-lock');}
-  el.querySelector('.yes').onclick=function(){remember();el.remove();document.documentElement.classList.remove('ag-lock')};
-  el.querySelector('.no').onclick=function(){el.querySelector('.ag-ask').hidden=true;el.querySelector('.ag-sorry').hidden=false};
+  /* While the check is up, nothing behind it can be reached by scrolling, tabbing or screen readers */
+  function lock(on){[].forEach.call(document.body.children,function(c){if(c!==el){if(on)c.setAttribute('inert','');else c.removeAttribute('inert');}});}
+  function sorry(){el.querySelector('.ag-ask').hidden=true;el.querySelector('.ag-sorry').hidden=false;}
+  function show(){document.body.insertBefore(el,document.body.firstChild);document.documentElement.classList.add('ag-lock');lock(true);
+    try{if(sessionStorage.getItem('frank_age_no')==='1')sorry();}catch(e){}
+    /* Anything added to the page later (pop-ups, footer) is locked too */
+    if(window.MutationObserver)new MutationObserver(function(){if(el.isConnected)lock(true);}).observe(document.body,{childList:true});}
+  el.querySelector('.yes').onclick=function(){remember();el.remove();lock(false);document.documentElement.classList.remove('ag-lock')};
+  /* Saying no keeps the site closed, even after a refresh, until the browser is closed */
+  el.querySelector('.no').onclick=function(){try{sessionStorage.setItem('frank_age_no','1')}catch(e){}sorry();};
   if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
 })();

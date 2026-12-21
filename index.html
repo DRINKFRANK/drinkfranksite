@@ -67,7 +67,7 @@ nav .join:hover{background:var(--cream);color:var(--ink)}
 .facts .track{display:inline-flex;animation:tick 55s linear infinite}
 .facts span{color:var(--cream);font-weight:900;font-size:clamp(26px,3.2vw,44px);text-transform:uppercase;letter-spacing:-.01em;padding:0 clamp(26px,3vw,48px)}
 /* Flavours */
-.flav{padding:clamp(56px,7vw,110px) var(--pad) 0}
+.flav{padding:clamp(70px,9vw,140px) var(--pad) clamp(70px,9vw,140px);border-top:1.5px solid rgba(17,17,17,.12);margin-top:clamp(40px,5vw,80px)}
 .flavrow{display:grid;grid-template-columns:minmax(220px,330px) 1fr;gap:clamp(24px,4vw,70px);align-items:center}
 .ftxt h2{margin:0;font-weight:900;font-size:clamp(26px,2.4vw,34px);line-height:1.05;letter-spacing:-.02em}
 .ftxt .kind{margin:12px 0 0;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
@@ -82,7 +82,6 @@ nav .join:hover{background:var(--cream);color:var(--ink)}
 .can.on{transform:translateY(-22px)}
 .can.on .nm{opacity:1}
 .can:focus-visible{outline:2px solid var(--red);outline-offset:6px}
-.huge{display:inline-block;margin:clamp(30px,4vw,60px) 0 0;font-weight:900;color:var(--red);text-transform:uppercase;line-height:.86;letter-spacing:-.035em;white-space:nowrap;font-size:11.6vw;padding-bottom:clamp(26px,3vw,44px)}
 /* Photo band with sliding cards */
 .band{position:relative;height:clamp(560px,62vw,820px);overflow:hidden}
 .band .ph{position:absolute;inset:0}
@@ -95,7 +94,7 @@ nav .join:hover{background:var(--cream);color:var(--ink)}
 .card small{display:block;margin-top:14px;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .card small em{font-style:normal;color:var(--red);margin-right:8px}
 /* Story teaser */
-.story{display:grid;grid-template-columns:minmax(0,500px) 1fr;gap:0;padding:clamp(56px,6vw,90px) var(--pad) 0;align-items:stretch}
+.story{display:grid;grid-template-columns:minmax(0,500px) 1fr;gap:0;padding:clamp(56px,6vw,90px) var(--pad) clamp(30px,4vw,60px);align-items:stretch}
 .story .pic{border-radius:22px;aspect-ratio:46/57;overflow:hidden}
 .story .side{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding-left:clamp(24px,8vw,200px)}
 .say{position:absolute;left:clamp(-210px,-14vw,-120px);top:16%;margin:0;font-weight:900;text-transform:uppercase;font-size:clamp(44px,5vw,72px);line-height:.92;letter-spacing:-.03em;color:var(--ink);-webkit-text-stroke:.14em var(--cream);paint-order:stroke fill}
@@ -105,6 +104,24 @@ nav .join:hover{background:var(--cream);color:var(--ink)}
 .pill:hover{background:var(--ink);color:var(--cream)}
 .pill.red{background:var(--red);border-color:var(--red);color:var(--cream)}
 .pill.red:hover{background:var(--ink);border-color:var(--ink)}
+
+/* A cocktail pours as you scroll past Let's be Frank, and the recipe writes itself */
+.pour{position:absolute;right:0;top:calc(-1 * clamp(56px,6vw,90px));display:flex;align-items:flex-end;gap:clamp(18px,2.4vw,36px)}
+.pg{width:clamp(130px,12.5vw,185px);height:auto;overflow:visible}
+.pout{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pout.thin{stroke-width:1.6;opacity:.5}
+.pliq{fill:#eadcae}
+.pbub circle{fill:none;stroke:rgba(17,17,17,.35);stroke-width:1.2}
+.pice{fill:rgba(255,255,255,.55);stroke:var(--ink);stroke-width:2}
+.pstream{fill:#eadcae;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.recipe{padding-bottom:6px}
+.rh{margin:0 0 10px;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.recipe ul{margin:0;padding:0;list-style:none}
+.recipe li{font-weight:900;font-size:18px;line-height:1.55;letter-spacing:-.01em;opacity:.12;transform:translateX(-6px);transition:opacity .35s,transform .35s}
+.recipe li.in{opacity:1;transform:none}
+.recipe li.last.in{color:var(--red)}
+@media (max-width:860px){.pour{position:static;margin-top:44px;justify-content:center}}
+@media (max-width:480px){.recipe li{font-size:16px}}
 /* FrankFest teaser */
 .fest{padding:clamp(20px,3vw,40px) var(--pad) clamp(70px,8vw,120px)}
 .fest .pic{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1500/700;background:var(--ph)}
@@ -171,7 +188,6 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
 <script src="age-gate.js"></script>
 <div class="sbar"><a href="#signup" aria-label="Sign up for discounted FrankFest tickets"><div class="strack" aria-hidden="true"><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span><span>Sign up for discounted FrankFest tickets</span><span>Launching summer 2027</span></div></a></div>
 <header class="snav"><a class="slogo" href="index.html"><img src="logo.png" alt="FRANK. home" width="600" height="139"></a><div class="slinks" role="navigation" aria-label="Main"><a href="shop.html">Shop</a><a href="events.html">Events</a><a href="frankfest.html">FrankFest</a><a href="story.html">Our story</a></div></header>
-<script src="glass.js" defer></script>
 
 <header class="hero">
   <div class="ph" role="img" aria-label="Photo coming soon"><span class="lbl">Video coming soon · friends on a night out</span></div>
@@ -191,6 +207,27 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
     <h2 class="say">Let’s be<br><span>Frank.</span></h2>
     <p>Three best friends who met in freshers’ week at Durham Uni and turned one summer’s idea into FRANK. It took late nights, bar shifts and a trip to Poland to get here.</p>
     <a class="pill" href="story.html">Our story</a>
+    <div class="pour">
+      <svg class="pg" viewBox="0 -170 140 410" aria-hidden="true">
+        <defs><clipPath id="pgclip"><path d="M24,4 C25,80 27,160 29,222 Q30,228 37,228 L103,228 Q110,228 111,222 C113,160 115,80 116,4 Z"/></clipPath></defs>
+        <path class="pstream" d=""/>
+        <g clip-path="url(#pgclip)">
+          <path class="pliq" d=""/>
+          <g class="pbub"><circle cx="48" cy="200" r="2.4"/><circle cx="66" cy="170" r="1.8"/><circle cx="88" cy="190" r="2.2"/><circle cx="58" cy="120" r="1.6"/><circle cx="94" cy="140" r="2"/><circle cx="76" cy="90" r="1.7"/></g>
+          <rect class="pice" x="34" y="0" width="30" height="27" rx="5" transform="rotate(-10 49 14)"/>
+          <rect class="pice" x="70" y="0" width="28" height="26" rx="5" transform="rotate(12 84 13)"/>
+        </g>
+        <path class="pout" d="M20,4 C22,80 25,160 27,224 Q28,232 37,232 L103,232 Q112,232 113,224 C115,160 118,80 120,4"/>
+        <path class="pout" d="M16,4 C50,1 92,7 124,3"/>
+        <path class="pout thin" d="M27,218 C55,220 85,216 113,219"/>
+      </svg>
+      <div class="recipe" aria-label="What goes into a FRANK. coconut and lychee cocktail">
+        <p class="rh">What’s going in</p>
+        <ul>
+          <li>Plenty of ice</li><li>Proper vodka, 8% ABV</li><li>Soft coconut</li><li>Lychee</li><li>A squeeze of lime</li><li>A little ginger</li><li class="last">No added sugar</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -209,7 +246,6 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
       <button class="can" type="button" data-n="Lime, cucumber &amp; mint" data-k="Tequila cocktail" data-d="Our take on a Margarita. Sharp lime, cool cucumber and fresh mint."><span class="body">Photo<br>coming<br>soon</span><span class="nm">Tequila</span></button>
     </div>
   </div>
-  <p class="huge" id="huge">Proper<br class="m"> cocktails</p>
 </section>
 
 <section class="fest" aria-label="FrankFest">
@@ -264,10 +300,18 @@ footer{background:var(--red);color:var(--cream);padding:clamp(50px,6vw,80px) var
 var cans=document.querySelectorAll('.can'),fn=document.getElementById('fn'),fk=document.getElementById('fk'),fd=document.getElementById('fd');
 cans.forEach(function(c){function pick(){cans.forEach(function(x){x.classList.toggle('on',x===c);});fn.innerHTML=c.dataset.n;fk.textContent=c.dataset.k;fd.textContent=c.dataset.d;}
   c.addEventListener('click',pick);c.addEventListener('mouseenter',pick);});
-/* Giant red line always fills the width exactly */
-var h=document.getElementById('huge');
-function fit(){h.style.fontSize='100px';var cs=getComputedStyle(h.parentNode),w=h.parentNode.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);h.style.fontSize=(100*w/h.getBoundingClientRect().width)+'px';}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();addEventListener('resize',fit);
+/* Pour: the glass fills as the Let's be Frank section scrolls through the screen */
+var pg=document.querySelector('.pg'),liq=pg.querySelector('.pliq'),ice=pg.querySelectorAll('.pice'),st=pg.querySelector('.pstream'),bub=pg.querySelector('.pbub'),items=document.querySelectorAll('.recipe li'),sec=document.querySelector('.story'),ph=0,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function prog(){var r=pg.getBoundingClientRect();return Math.max(0,Math.min(1,(innerHeight*0.92-r.top)/(innerHeight*0.6)));}
+function draw(){var p=calm?1:prog(),top=228-(228-28)*p,w=calm?0:Math.sin(ph)*1.6;
+  liq.setAttribute('d','M0,'+(top+w)+' C40,'+(top-3-w)+' 90,'+(top+3+w)+' 140,'+(top-w)+' L140,240 L0,240 Z');
+  ice[0].setAttribute('y',Math.min(196,top-8+w));ice[1].setAttribute('y',Math.min(198,top-6-w));
+  bub.style.opacity=p>.1?1:0;bub.setAttribute('transform','translate(0,'+(-(ph*6%40))+')');
+  /* Curved, tapering pour from the top right, only while the glass is filling */
+  if(p>0.01&&p<0.99){var y=top-2;st.setAttribute('d','M142,-170 C140,-104 100,-76 80,'+(y-44)+' C76,'+(y-22)+' 76,'+(y-8)+' 76,'+y+' L62,'+y+' C62,'+(y-10)+' 61,'+(y-26)+' 64,'+(y-48)+' C84,-92 118,-114 118,-170 Z');}else st.setAttribute('d','');
+  var n=Math.round(p*items.length);items.forEach(function(li,i){li.classList.toggle('in',i<n);});}
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+if(!calm)(function wob(){ph+=.04;draw();requestAnimationFrame(wob);})();
 /* Sign-ups go to the FRANK. waitlist Google Sheet */
 var SHEET_URL='https://script.google.com/macros/s/AKfycbwCK6EPYF2QtTQQ2xajNp3fJkmfOmAqqle2hTQ_D4uOKV5w3y5AJ4onCtrIZUjclpCM/exec';
 var f=document.querySelector('form[name=waitlist]'),msg=f.querySelector('.msg');
